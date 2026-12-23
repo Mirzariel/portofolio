@@ -1,6 +1,6 @@
 # Situs portofolio
 
-Buka `situs.html` di browser. Tidak ada langkah build: ubah berkasnya, lalu muat ulang halaman.
+Buka `index.html` di browser. Tidak ada langkah build: ubah berkasnya, lalu muat ulang halaman.
 
 | Yang ingin diubah | Berkas |
 | --- | --- |
@@ -9,7 +9,7 @@ Buka `situs.html` di browser. Tidak ada langkah build: ubah berkasnya, lalu muat
 | Susunan beranda, dinding foto, "More than one word" | `content/home.js` |
 | Gunung, jalurnya, dan jam tiap foto | `content/mountains.js` |
 | Angka dan teks di demo kecil | `content/demos.js` |
-| Judul bagian dan teks tetap | `situs.html` |
+| Judul bagian dan teks tetap | `index.html` |
 | Warna, huruf, dan tata letak | `css/`, satu berkas per bagian, `base.css` untuk yang dipakai bersama |
 | Perilaku | `js/`, satu berkas per bagian, `helpers.js` untuk yang dipakai bersama |
 

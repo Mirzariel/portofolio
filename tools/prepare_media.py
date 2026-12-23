@@ -2,7 +2,7 @@
 
 Run this after adding a photo or video:  python tools/prepare_media.py
 
-- Every file named in content/ and situs.html must exist in img/.
+- Every file named in content/ and index.html must exist in img/.
 - Each photo gets a copy of at most 800 pixels wide in img/small/. Cards, strips and
   galleries show that copy; the large original is only loaded when a picture is opened.
 """
@@ -31,7 +31,7 @@ def files_in_content():
         else:
             paths.add(name)
     paths |= {f"logo/{name}.png" for name in re.findall(r'\blogo: "([\w-]+)"', text)}
-    page = (SITE / "situs.html").read_text(encoding="utf-8")
+    page = (SITE / "index.html").read_text(encoding="utf-8")
     return paths | set(re.findall(r"""img/([\w./-]+\.(?:jpg|png|svg|mp4))""", text + page))
 
 
