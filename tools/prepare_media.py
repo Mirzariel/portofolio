@@ -23,7 +23,7 @@ def files_in_content():
     """Paths inside img/ of every photo and video named in content/, and the logos."""
     text = "\n".join(path.read_text(encoding="utf-8") for path in (SITE / "content").glob("*.js"))
     paths = set()
-    for name in re.findall(r'"([\w-]+\.(?:jpg|png|mp4))"', text):
+    for name in re.findall(r'"([\w-]+\.(?:jpg|png|svg|mp4))"', text):
         if (IMAGES / "logo" / name).exists():
             paths.add(f"logo/{name}")
         elif name.endswith(".mp4"):
@@ -32,7 +32,7 @@ def files_in_content():
             paths.add(name)
     paths |= {f"logo/{name}.png" for name in re.findall(r'\blogo: "([\w-]+)"', text)}
     page = (SITE / "situs.html").read_text(encoding="utf-8")
-    return paths | set(re.findall(r'(?:src|poster)="img/([^"]+)"', page))
+    return paths | set(re.findall(r"""img/([\w./-]+\.(?:jpg|png|svg|mp4))""", text + page))
 
 
 def make_small(path):
