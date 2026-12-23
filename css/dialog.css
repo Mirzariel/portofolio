@@ -1,0 +1,84 @@
+/* Photo dialog */
+dialog {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  border-radius: 28px;
+  width: min(1080px, 94vw);
+  max-height: 92vh;
+  overflow: hidden;
+  color: var(--ink);
+  background: #fff;
+}
+
+dialog::backdrop {
+  background: rgba(10, 18, 34, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.dialog-media {
+  background: #0f1a26;
+  height: min(76vh, 680px);
+}
+
+.dialog-media img,
+.dialog-media video {
+  object-fit: contain;
+}
+
+.dialog-text {
+  padding: 30px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: auto;
+  max-height: min(76vh, 680px);
+}
+
+.dialog-text p {
+  margin: 12px 0 18px;
+}
+
+.dialog-buttons {
+  margin-top: auto;
+  padding-top: 22px;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.dialog-buttons button {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 24px;
+  background: var(--sheet);
+  font-weight: 600;
+}
+
+.dialog-buttons button:hover {
+  background: #dce0e6;
+}
+
+.dialog-buttons button:last-child {
+  margin-left: auto;
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  dialog[open] {
+    display: block;
+    overflow: auto;
+  }
+  .dialog-media {
+    height: 46vh;
+  }
+  .dialog-text {
+    max-height: none;
+  }
+}

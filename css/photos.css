@@ -1,0 +1,55 @@
+/* Photos and videos that need their own crop or background */
+[data-photo="obendera"] img {
+  object-position: 50% 0;
+}
+
+[data-photo="omeja"] img {
+  object-position: 20% 50%;
+}
+
+[data-photo="oandong"] img {
+  object-position: 78% 50%;
+}
+
+[data-photo="folios"] video {
+  object-position: 50% 0;
+}
+
+:is([data-photo="spapan"], [data-photo="stembaga"]) {
+  background: #e4ebee;
+}
+
+:is([data-photo="spapan"], [data-photo="stembaga"]) img {
+  object-fit: contain;
+}
+
+:is([data-photo="bskema"], [data-photo="sskema"]) {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(23, 36, 46, 0.16);
+}
+
+:is([data-photo="bskema"], [data-photo="sskema"]) img {
+  object-fit: contain;
+  padding: 18px;
+}
+
+:is([data-photo="atembaga"], [data-photo="aputar"]) {
+  background: #e4ebee;
+}
+
+:is([data-photo="atembaga"], [data-photo="cgproduk"], [data-photo="cgvest"], [data-photo^="uv"]) img {
+  object-fit: contain;
+}
+
+:is([data-photo="cgproduk"], [data-photo="cgvest"], [data-photo^="uv"]) {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(23, 36, 46, 0.12);
+}
+
+:is([data-photo="cgproduk"], [data-photo="cgvest"], [data-photo^="uv"]) img {
+  padding: 14px;
+}
+
+[data-photo="aputar"] video {
+  object-fit: contain;
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirzariel Akmal Norman</title>
+<script src="js/before-paint.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Onest:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/demos.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/mountains.css">
+<link rel="stylesheet" href="css/activity.css">
+<link rel="stylesheet" href="css/dialog.css">
+<link rel="stylesheet" href="css/photos.css">
+</head>
+<body>
+<nav>
+  <b><a href="#top">Mirzariel</a></b>
+  <a href="#work">Work</a><a href="#teams">Teams</a><a href="#projects">Projects</a><a href="#ventures">Companies</a><a href="#me">Who I am</a><a href="#contact">Contact</a>
+  <a class="pill" href="CV-Mirzariel-Akmal-Norman.pdf" download><span class="long-label">Get my </span>CV</a>
+</nav>
+
+<div id="home">
+  <header class="hero" id="top">
+    <h1>An engineer who builds.</h1>
+    <p><b>Mirzariel Akmal Norman</b>, final-year electrical engineering student at Universitas Gadjah Mada.</p>
+    <div class="ring" data-gallery role="group" aria-label="Photos and videos in a ring. Drag it, or use the left and right arrow keys."></div>
+    <div class="ring-controls"><button id="ring-toggle" aria-pressed="false">Pause</button><span>Click a picture to open it, or drag to turn</span></div>
+  </header>
+  <main>
+    <div class="logo-strip" aria-label="Companies and teams"></div>
+    <div class="index"></div>
+
+    <section class="band amber" id="work"><div class="container">
+      <div class="section-head"><h2>Where I have worked</h2></div>
+      <div id="work-cards"></div>
+    </div></section>
+
+    <section class="band teal" id="teams"><div class="container">
+      <div class="section-head"><h2>Teams I build with</h2><p>Student engineering teams at Universitas Gadjah Mada.</p></div>
+      <div class="grid" id="team-cards"></div>
+    </div></section>
+
+    <section class="band sheet" id="projects"><div class="container">
+      <div class="section-head"><h2>Projects I have made</h2><p>Try them here, or open one for the full story.</p></div>
+      <div class="grid" id="project-cards"></div>
+    </div></section>
+
+    <section class="band dark" id="ventures"><div class="container">
+      <div class="section-head"><h2>Companies I am building</h2><p>All three are at an early stage.</p></div>
+      <div class="grid" id="company-cards"></div>
+    </div></section>
+
+    <section class="band mint" id="community"><div class="container">
+      <div class="section-head"><h2>Communities I have joined</h2><p>Student organisations and community service.</p></div>
+      <div class="grid" id="community-cards"></div>
+    </div></section>
+
+    <section class="band" id="photos"><div class="container">
+      <div class="section-head"><h2>Also the one with the camera</h2><p>In the order of the clock, from before sunrise to after midnight.</p></div>
+      <div class="wall" data-gallery></div>
+    </div></section>
+
+    <section id="me">
+      <img src="img/batur-danau.jpg" alt="" loading="lazy">
+      <div class="container">
+        <div class="education">
+          <div class="portrait"><img src="img/saya.jpg" alt="Mirzariel Akmal Norman" loading="lazy"></div>
+          <div class="degree">
+            <img src="img/logo/ugm.png" alt="Universitas Gadjah Mada">
+            <h2>Electrical engineering, final year</h2>
+            <p>Department of Electrical and Information Engineering (DTETI), Faculty of Engineering.</p>
+            <p class="muted">Bachelor of Electrical Engineering, 2023 to present.</p>
+            <div class="courses"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><h2>More than one word</h2><p>Click a word<span class="drag-hint">, or drag it into the sentence</span>.</p></div>
+          <div class="sentence"><span id="sentence-lead"></span><span class="slot"></span></div>
+          <div class="words"></div>
+          <div class="word-panel" data-gallery></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mountains" id="peaks">
+      <div class="section-head container"><h2>Nine mountains so far</h2><p>Drawn to scale, in the order I climbed them. Pick one.</p></div>
+      <div class="ridge-scroll"><div class="ridge"></div></div>
+    </section>
+
+    <section id="contact">
+      <video src="img/klip/fajar.mp4" poster="img/klip/fajar.jpg" muted loop playsinline preload="none" data-autoplay aria-hidden="true"></video>
+      <h2>What are you building?</h2>
+      <p>I have worked on a floating solar plant, an autonomous boat and a radio link for streetlights. If your project needs an electrical engineer, I would like to help.</p>
+      <div class="actions"><a class="pill" href="mailto:mirzariel@gmail.com">mirzariel@gmail.com</a><a class="pill light" href="https://www.linkedin.com/in/mirzariel-akmal-norman" target="_blank" rel="noopener">LinkedIn</a><a class="pill light" href="CV-Mirzariel-Akmal-Norman.pdf" download>Get my CV</a></div>
+    </section>
+  </main>
+</div>
+
+<div id="activity" hidden></div>
+
+<div id="mountains" hidden>
+  <section class="mountains" id="mountains-top">
+    <div class="container">
+      <a class="back" href="#peaks">Home</a>
+      <div class="section-head"><h1>It never looks the way it did from below</h1><p>Nine mountains since May 2024. Some were easy and some were not, and I learned to adapt. Pick a peak.</p></div>
+    </div>
+    <div class="ridge-scroll"><div class="ridge"></div></div>
+    <div class="climbs" id="climbs" data-gallery>
+      <p class="note">Drawn to scale, in the order I climbed them.</p>
+      <div class="section-head"><h2>Same person, nine mountains</h2><p>Pick a mountain, then drag along its trail to walk that day with me.</p></div>
+      <!-- Order of the photos in the dialog -->
+      <div class="climb-order" hidden></div>
+      <div class="strips"></div>
+      <div class="climb-slot"></div>
+      <div class="day">
+        <div class="day-sky">
+          <svg class="stars" aria-hidden="true"></svg><i class="sun"></i><svg class="trail" aria-hidden="true"></svg>
+          <div class="trail-handle" role="slider" tabindex="0" aria-label="Photo along the trail" aria-valuemin="1">
+            <b></b><i><svg viewBox="0 0 22 22" fill="none" stroke="#17242e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 5 5 5M14 6l5 5-5 5"/></svg></i>
+          </div>
+        </div>
+        <ol></ol>
+        <button class="walk-button"></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog aria-labelledby="dialog-title">
+  <div class="dialog-media"></div>
+  <div class="dialog-text">
+    <h3 id="dialog-title"></h3><p></p>
+    <a class="pill" id="dialog-link"></a>
+    <div class="dialog-buttons"><button id="dialog-previous">Previous</button><button id="dialog-next" autofocus>Next</button><button id="dialog-close">Close</button></div>
+  </div>
+</dialog>
+
+<script src="content/media.js"></script>
+<script src="content/activities.js"></script>
+<script src="content/home.js"></script>
+<script src="content/demos.js"></script>
+<script src="content/mountains.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/home.js"></script>
+<script src="js/words.js"></script>
+<script src="js/ring.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/ridge.js"></script>
+<script src="js/mountain-day.js"></script>
+<script src="js/activity.js"></script>
+<script src="js/dialog.js"></script>
+<script src="js/router.js"></script>
+</body>
+</html>

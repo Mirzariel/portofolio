@@ -1,0 +1,675 @@
+/* Mountains: the ridge drawing, the row of photos and the day along the trail */
+.mountains {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(#17224d, #4a4b86 34%, #a9688a 58%, #eaa06a 80%);
+}
+
+#peaks {
+  margin-top: -48px;
+  border-radius: 48px 48px 0 0;
+  padding: 88px 0 48px;
+}
+
+#mountains-top {
+  padding: 100px 0 0;
+}
+
+#mountains-top .container {
+  position: relative;
+}
+
+#mountains-top .section-head {
+  max-width: 1060px;
+  margin-bottom: 0;
+}
+
+#mountains-top h1 {
+  font-size: clamp(34px, 3.5vw, 52px);
+}
+
+#mountains-top .section-head p {
+  max-width: 36em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#mountains-top .back {
+  position: static;
+  margin-bottom: 12px;
+}
+
+.mountains :focus-visible {
+  outline-color: #fff;
+}
+
+.ridge {
+  position: relative;
+  max-width: 1240px;
+  height: 400px;
+  margin: 0 auto;
+}
+
+.ridge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ridge .peak {
+  position: absolute;
+  bottom: 0;
+  width: 11.111%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  border-radius: 16px;
+}
+
+.peak b {
+  font: 680 20px/1.15 Onest;
+  letter-spacing: -0.025em;
+  padding: 7px 12px 0;
+  border-radius: 14px 14px 0 0;
+}
+
+.peak span {
+  font-size: 16px;
+  font-weight: 550;
+  padding: 1px 12px 7px;
+  border-radius: 0 0 14px 14px;
+}
+
+.peak:not([aria-pressed="true"]) {
+  text-shadow:
+    0 0 3px rgba(30, 20, 50, 0.55),
+    0 1px 12px rgba(30, 20, 50, 0.7);
+}
+
+.peak:hover b,
+.peak:hover span {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.peak[aria-pressed="true"] b,
+.peak[aria-pressed="true"] span {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.ridge-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ridge-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.climbs {
+  background: #0b1826;
+  position: relative;
+}
+
+.mountains .note {
+  margin-top: 26px;
+  color: #b9c6d6;
+  font-size: 16px;
+}
+
+#peaks:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 49px;
+  background: #0b1826;
+}
+
+#peaks .section-head {
+  margin-bottom: 0;
+}
+
+#mountains-top .ridge {
+  height: 350px;
+}
+
+#climbs .section-head {
+  scroll-margin-top: 92px;
+}
+
+#climbs {
+  --panel-height: clamp(414px, 44vh, 470px);
+  padding: 26px max(24px, calc(50vw - 690px)) 110px;
+}
+
+#climbs .note {
+  text-align: center;
+  margin: 0 0 64px;
+}
+
+#climbs .section-head {
+  margin-bottom: 28px;
+}
+
+#climbs .section-head h2 {
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+
+#climbs .section-head p {
+  color: #c3cfdb;
+}
+
+.strips {
+  display: flex;
+  gap: 10px;
+  height: var(--panel-height);
+}
+
+.strip {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #17283a;
+  transition: flex-grow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.strip.on {
+  flex-grow: 13;
+  border-radius: 32px;
+}
+
+/* The button of the open mountain is behind its panel, so the strip shows the focus. */
+.strip.on:has(> button:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.strip > button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.strip > button:focus-visible {
+  outline-offset: -5px;
+  border-radius: 24px;
+}
+
+.strip > button img {
+  transition: transform 0.5s;
+}
+
+.strip > button:hover img {
+  transform: scale(1.05);
+}
+
+.strip > button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(5, 12, 20, 0.78),
+    rgba(5, 12, 20, 0.6) 38px,
+    transparent 24%,
+    transparent 50%,
+    rgba(5, 12, 20, 0.85)
+  );
+}
+
+.strip > button b {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 20px;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  font: 700 21px/1 Onest;
+  white-space: nowrap;
+}
+
+.strip > button i {
+  position: absolute;
+  z-index: 1;
+  inset: 16px 0 auto;
+  text-align: center;
+  font: 600 17px/1 Inter;
+}
+
+.strip.on > button {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.climb {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr clamp(215px, 40vw - 200px, 300px);
+  gap: 30px;
+  padding: 26px 30px 26px 26px;
+  animation: fade-in 0.45s 0.2s both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes soften {
+  from {
+    opacity: 0.25;
+  }
+}
+
+.climb .backdrop {
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  background: center/cover;
+  filter: blur(34px) brightness(0.42) saturate(1.15);
+}
+
+.climb .frame {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.climb .frame .photo {
+  background: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(var(--panel-height) - 52px);
+  border-radius: 24px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+}
+
+.climb .frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(var(--panel-height) - 52px);
+}
+
+.climb .frame img.fade-in {
+  animation: soften 0.35s both;
+}
+
+.climb .text {
+  align-self: center;
+  padding: 0;
+}
+
+.climb h3 {
+  font-size: 44px;
+}
+
+.climb small {
+  display: block;
+  font-size: 17px;
+  color: #dbe4ec;
+  margin: 9px 0 14px;
+}
+
+.climb .text p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.climb .moment {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+
+.climb .moment b {
+  display: block;
+  font: 750 38px/1 Onest;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.climb .moment span {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+  min-height: 27px;
+}
+
+.day {
+  --sky-height: 164px;
+  position: relative;
+  margin-top: 14px;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #13222f;
+  padding-bottom: 24px;
+}
+
+.day-sky {
+  position: relative;
+  height: var(--sky-height);
+  overflow: hidden;
+}
+
+.day-sky svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.day-sky .sun {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  background: #fff6dc;
+  box-shadow:
+    0 0 34px 16px rgba(255, 226, 160, 0.6),
+    0 0 90px 46px rgba(255, 200, 120, 0.28);
+}
+
+.trail-handle {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.trail-handle:active {
+  cursor: grabbing;
+}
+
+.trail-handle:focus-visible {
+  outline-offset: -6px;
+  border-radius: 32px;
+}
+
+.trail-handle i {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  margin: -18px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow:
+    0 0 0 4px #fff,
+    0 8px 20px rgba(0, 0, 0, 0.4);
+  display: grid;
+  place-items: center;
+  transition: scale 0.2s;
+}
+
+.trail-handle:hover i {
+  scale: 1.1;
+}
+
+.trail-handle i svg {
+  position: static;
+  width: 22px;
+  height: 22px;
+}
+
+.trail-handle b {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 7px 13px;
+  border-radius: 14px;
+  background: rgba(9, 18, 32, 0.72);
+  font: 700 18px/1 Onest;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.day ol {
+  list-style: none;
+  padding: 0 20px;
+  position: relative;
+  display: grid;
+}
+
+.day li {
+  position: relative;
+  padding: 16px 7px 0;
+}
+
+.day li:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 16px;
+  margin-left: -1px;
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.day li button {
+  display: block;
+  width: 100%;
+  text-align: center;
+  border-radius: 18px;
+}
+
+.day li img {
+  aspect-ratio: 3/2;
+  height: auto;
+  max-height: 108px;
+  border-radius: 18px;
+  opacity: 0.5;
+  transition:
+    opacity 0.3s,
+    box-shadow 0.2s;
+}
+
+.day li.passed img,
+.day li button:hover img {
+  opacity: 1;
+}
+
+.day li button[aria-pressed="true"] img {
+  opacity: 1;
+  box-shadow: 0 0 0 4px var(--amber);
+}
+
+.day li span {
+  display: block;
+  margin-top: 11px;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  color: #b9c6d6;
+  font-variant-numeric: tabular-nums;
+}
+
+.day li button[aria-pressed="true"] span {
+  color: var(--amber);
+}
+
+.walk-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 196px;
+  margin: 22px auto 0;
+  padding: 12px 24px 12px 20px;
+  border-radius: 99px;
+  background: #26394a;
+  font-weight: 600;
+}
+
+.walk-button:hover {
+  background: #34506a;
+}
+
+.walk-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  #climbs .section-head {
+    margin-bottom: 16px;
+  }
+  #climbs .section-head h2 {
+    font-size: 38px;
+  }
+  .day {
+    --sky-height: 140px;
+  }
+  .climb .moment {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .climb .text p {
+    font-size: 17px;
+  }
+  .day li img {
+    max-height: 84px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .strips {
+    gap: 6px;
+  }
+  .strip > button i {
+    font-size: 16px;
+    letter-spacing: -0.06em;
+  }
+  .climb {
+    gap: 20px;
+    padding: 20px;
+  }
+  .climb h3 {
+    font-size: 36px;
+  }
+  #climbs {
+    --panel-height: 480px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ridge {
+    width: 900px;
+    height: 340px;
+  }
+  #peaks {
+    border-radius: 32px 32px 0 0;
+    margin-top: -32px;
+    padding: 64px 0 40px;
+  }
+  #climbs {
+    padding: 22px 16px 90px;
+  }
+  #climbs .note {
+    margin-bottom: 44px;
+  }
+  .strips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    height: auto;
+  }
+  .strip,
+  .strip.on {
+    height: 104px;
+    border-radius: 20px;
+  }
+  .strip.on {
+    box-shadow: 0 0 0 4px var(--amber);
+  }
+  .strip.on > button {
+    opacity: 1;
+  }
+  .strip > button b {
+    writing-mode: horizontal-tb;
+    transform: none;
+    left: 12px;
+    bottom: 12px;
+    font-size: 17px;
+    letter-spacing: -0.04em;
+  }
+  .strip > button i {
+    display: none;
+  }
+  .strip > button:after {
+    background: linear-gradient(transparent 50%, rgba(5, 12, 20, 0.85));
+  }
+  .climb {
+    position: relative;
+    margin-top: 14px;
+    border-radius: 28px;
+    overflow: hidden;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 24px 16px 18px;
+  }
+  /* The photo comes last, right above its trail, so both fit on the screen. */
+  .climb .text {
+    display: contents;
+  }
+  .climb .frame {
+    order: 1;
+    margin-top: 18px;
+  }
+  .climb .moment {
+    order: 2;
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+  }
+  .climb .frame {
+    height: 300px;
+  }
+  .climb .frame .photo,
+  .climb .frame img {
+    max-height: 300px;
+  }
+  .climb h3 {
+    font-size: 36px;
+  }
+  .day {
+    --sky-height: 150px;
+    border-radius: 28px;
+  }
+  .day ol {
+    grid-template-columns: repeat(4, 1fr) !important;
+    padding: 0 10px;
+  }
+  .day li {
+    padding: 14px 4px 0;
+  }
+  .day li:before {
+    display: none;
+  }
+  .day li img,
+  .day li button {
+    border-radius: 14px;
+  }
+  .day li span {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 374px) {
+  .strip > button b {
+    left: 6px;
+    font-size: 16px;
+    letter-spacing: -0.075em;
+  }
+}

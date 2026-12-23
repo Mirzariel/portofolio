@@ -1,0 +1,120 @@
+/* The mountains, in the order they were climbed.
+   height:    metres, from the summit signs in the photos; Prau, Papandayan and Lawu from public sources
+   portrait:  the photo of me in the row, portraitCrop its CSS object-position
+   photos:    [minutes since midnight, MEDIA key]; above 1440 is the next day
+   altitudes: [minutes since midnight, metres] as recorded by the phone; three mountains have none */
+const MOUNTAINS = [
+  {
+    id: "bismo",
+    name: "Bismo",
+    date: "23 May 2024",
+    height: 2365,
+    portrait: "gxbismo35",
+    portraitCrop: "50% 80%",
+    story: "My first mountain. We started in the dark, and the sun came up while we were on the ridge.",
+    photos: [[237, "gxbismo0"], [345, "gxbismo35"], [362, "gxbismo6"], [401, "gxbismo8"], [444, "gxbismo16"], [460, "gxbismo24"], [463, "gbismo2"], [468, "gbismo"]],
+    altitudes: [[220, 2072], [236, 2078], [292, 2230], [308, 2279], [324, 2290], [332, 2316], [340, 2333], [348, 2333], [356, 2352], [364, 2352], [388, 2363], [396, 2363], [404, 2356], [412, 2356], [420, 2359], [428, 2359], [436, 2352], [444, 2352], [452, 2354], [460, 2354], [468, 2350], [476, 2281], [484, 2270]],
+  },
+  {
+    id: "andong",
+    name: "Andong",
+    date: "27 May 2024, and again since",
+    height: 1726,
+    portrait: "ndsaya",
+    portraitCrop: "50% 75%",
+    story: "The one I keep going back to, about four times now.",
+    photos: [[311, "ndbendera"], [318, "gandong"], [328, "oandong"], [329, "gandong2"], [334, "ndtiga"], [337, "ndsaya"], [349, "ndsurya"], [358, "ndpinus"]],
+    altitudes: [[306, 1768], [310, 1770], [314, 1770], [318, 1764], [322, 1739], [326, 1739], [330, 1747], [334, 1757], [338, 1757], [342, 1757], [346, 1756], [350, 1749], [354, 1654], [358, 1614], [366, 1548], [378, 1397], [382, 1348], [386, 1306], [394, 1306], [398, 1367], [402, 1367], [406, 1382]],
+  },
+  {
+    id: "ungaran",
+    name: "Ungaran",
+    date: "15 June 2024",
+    height: 2050,
+    portrait: "gxungaran3",
+    portraitCrop: "50% 78%",
+    story: "We set off at half past three in the morning. Before six we were above the clouds.",
+    photos: [[206, "gxungaran0"], [339, "gxungaran3"], [352, "gungaran2"], [377, "gxungaran22"], [387, "gungaran"], [447, "gxungaran31"], [448, "gxungaran33"], [450, "gxungaran37"]],
+    altitudes: [[204, 1325], [220, 1358], [340, 1820], [348, 1843], [356, 1862], [372, 1910], [380, 1911], [388, 1942], [396, 1960], [444, 2044], [452, 2044], [468, 2040]],
+  },
+  {
+    id: "prau",
+    name: "Prau",
+    date: "8 July 2024",
+    height: 2565,
+    portrait: "gxprau24",
+    portraitCrop: "28.5% 60%",
+    story: "Grass hills at the top, and two higher mountains across the clouds.",
+    photos: [[333, "gxprau3"], [393, "gxprau12"], [395, "gxprau19"], [477, "gxprau24"], [498, "gprau2"], [512, "gxprau28"], [521, "gprau"], [528, "gxprau36"]],
+    altitudes: [[212, 2064], [260, 2129], [300, 2274], [332, 2394], [348, 2436], [364, 2502], [396, 2585], [412, 2587], [468, 2600], [476, 2602], [484, 2602], [500, 2602], [508, 2574], [516, 2573], [524, 2512], [532, 2479], [540, 2430], [548, 2405], [556, 2402], [564, 2351], [572, 2348]],
+  },
+  {
+    id: "gede",
+    name: "Gede",
+    date: "3 August 2024",
+    height: 2958,
+    portrait: "gxgede29",
+    portraitCrop: "29% 62%",
+    story: "I thought Gede would take a day. I was with my parents, it rained, and it took two. We went up from Gunung Putri and came down in Cibodas. A plan is a guess, so now I leave room for the weather.",
+    photos: [[533, "gxgede1"], [566, "gxgede10"], [751, "ggede2"], [757, "gxgede27"], [763, "gxgede29"], [769, "gxgede35"], [997, "ggede"], [1059, "gxgede47"]],
+  },
+  {
+    id: "sindoro",
+    name: "Sindoro",
+    date: "17 December 2024",
+    height: 3153,
+    portrait: "gxsindoro21",
+    portraitCrop: "46% 80%",
+    story: "We walked through the night with the towns lit up below us. At the summit, at ten in the morning, there was only fog.",
+    photos: [[99, "gxsindoro5"], [221, "gxsindoro9"], [234, "gsindoro"], [291, "gxsindoro15"], [396, "gxsindoro21"], [617, "gxsindoro34"], [620, "osindoro"], [640, "gxsindoro40"]],
+    altitudes: [[-68, 1420], [-60, 1420], [-52, 1424], [100, 2008], [124, 2109], [188, 2337], [196, 2337], [204, 2357], [220, 2423], [228, 2424], [236, 2424], [284, 2528], [292, 2530], [300, 2560], [308, 2593], [316, 2594], [356, 2723], [396, 2855], [404, 2856], [412, 2860], [596, 3147], [604, 3171], [612, 3171], [620, 3167], [636, 3062], [644, 3062]],
+  },
+  {
+    id: "papandayan",
+    name: "Papandayan",
+    date: "6 July 2025",
+    height: 2665,
+    portrait: "gxpapan39",
+    portraitCrop: "50% 66%",
+    story: "The easiest one, with steam rising from the crater beside the path.",
+    photos: [[620, "gxpapan13"], [665, "gxpapan27"], [760, "gxpapan39"], [779, "gxpapan42"], [802, "gxpapan46"], [858, "gxpapan54"]],
+  },
+  {
+    id: "lawu",
+    name: "Lawu",
+    date: "29 to 30 May 2026",
+    height: 3265,
+    portrait: "gxlawu31",
+    portraitCrop: "57% 80%",
+    story: "Very cold and steep. It took the whole group to get to the top.",
+    photos: [[493, "gxlawu8"], [560, "gxlawu12"], [1022, "l2"], [1245, "l3"], [1735, "gxlawu29"], [1837, "gxlawu31"], [1850, "gxlawu33"], [1924, "gxlawu47"]],
+    altitudes: [[386, 1465], [417, 1467], [740, 2187], [886, 2432], [941, 2586], [952, 2621], [969, 2676], [995, 2698], [1006, 2784], [1045, 2804], [1067, 2873], [1103, 2878], [1671, 2969], [1726, 3112], [1783, 3233], [1814, 3292], [1857, 3291]],
+  },
+  {
+    id: "batur",
+    name: "Batur",
+    date: "29 July 2026",
+    height: 1717,
+    portrait: "npuncak",
+    portraitCrop: "50% 50%",
+    story: "The lowest one so far, climbed with three friends from KKN in Bali. The sun came up over a sea of clouds, and by the time we reached the top there was only fog.",
+    photos: [[366, "nfajar"], [367, "nsubuh"], [411, "nsurya"], [414, "nbatur"], [415, "njalur"], [418, "nbiru"], [544, "nkabut"], [561, "npuncak"]],
+  },
+];
+
+/* Crop of a small photo along the trail, when the middle would cut a face. */
+const TRAIL_CROPS = {"gxpapan39":"50% 12%","gxprau19":"50% 55%","gxlawu12":"50% 62%"};
+
+/* Sky during the day: [minutes since midnight, top colour, bottom colour, brightness of the stars]. */
+const SKY = [
+  [0, "#091130", "#1c2a56", 1],
+  [265, "#091130", "#1f2c58", 1],
+  [315, "#1c2858", "#d5854f", 0.45],
+  [370, "#33558f", "#ffca96", 0],
+  [480, "#1f6fb5", "#a9cfe6", 0],
+  [930, "#1f68aa", "#b9d5e2", 0],
+  [1035, "#3a4c86", "#f0a062", 0],
+  [1095, "#1f2450", "#c8603f", 0.2],
+  [1170, "#0a1230", "#1f2f5c", 1],
+  [1440, "#091130", "#1c2a56", 1],
+];
