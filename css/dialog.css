@@ -1,84 +1,181 @@
-/* Photo dialog */
+/* Photo viewer: the picture floats on a dark page, with its text below. */
 dialog {
-  margin: auto;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
   border: 0;
-  padding: 0;
-  border-radius: 28px;
-  width: min(1080px, 94vw);
-  max-height: 92vh;
   overflow: hidden;
-  color: var(--ink);
-  background: #fff;
+  isolation: isolate;
+  background: none;
+  color: #fff;
+  touch-action: pinch-zoom;
+  user-select: none;
 }
 
 dialog::backdrop {
-  background: rgba(10, 18, 34, 0.72);
-  backdrop-filter: blur(8px);
+  background: none;
 }
 
 dialog[open] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 28px 96px 26px;
 }
 
-.dialog-media {
-  background: #0f1a26;
-  height: min(76vh, 680px);
+.viewer-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(9, 15, 28, 0.94);
 }
 
-.dialog-media img,
-.dialog-media video {
-  object-fit: contain;
+.viewer-stage {
+  position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
 }
 
-.dialog-text {
-  padding: 30px 26px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  overflow: auto;
-  max-height: min(76vh, 680px);
+.viewer-media {
+  grid-area: 1/1;
+  width: min(100cqw, 100cqh * var(--ratio));
+  height: auto;
+  aspect-ratio: var(--ratio);
+  clip-path: inset(0 round 24px);
+  cursor: grab;
+  will-change: transform;
 }
 
-.dialog-text p {
-  margin: 12px 0 18px;
+.viewer-media:active {
+  cursor: grabbing;
 }
 
-.dialog-buttons {
-  margin-top: auto;
-  padding-top: 22px;
-  display: flex;
-  gap: 8px;
-  width: 100%;
+/* The box on the page is empty while its photo is open. */
+.in-viewer > :is(img, video) {
+  opacity: 0;
 }
 
-.dialog-buttons button {
-  height: 44px;
-  padding: 0 16px;
-  border-radius: 24px;
-  background: var(--sheet);
-  font-weight: 600;
+.viewer-ui {
+  display: grid;
+  justify-items: center;
 }
 
-.dialog-buttons button:hover {
+.viewer-caption {
+  position: relative;
+  max-width: 640px;
+  text-align: center;
+}
+
+.viewer-caption p {
+  margin-top: 6px;
+  color: #d3dbe6;
+}
+
+.viewer-caption .pill {
+  margin-top: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.viewer-caption .pill:hover {
   background: #dce0e6;
 }
 
-.dialog-buttons button:last-child {
-  margin-left: auto;
-  background: var(--ink);
-  color: #fff;
+.viewer-count {
+  position: relative;
+  margin-top: 12px;
+  color: #aeb9c8;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer-button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 0.2s;
+}
+
+@media (hover: hover) {
+  .viewer-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.viewer-button svg {
+  width: 26px;
+  height: 26px;
+}
+
+#dialog-close {
+  top: 22px;
+  right: 22px;
+}
+
+#dialog-previous {
+  left: 22px;
+  top: calc(50% - 26px);
+}
+
+#dialog-next {
+  right: 22px;
+  top: calc(50% - 26px);
+}
+
+dialog :focus-visible {
+  outline-color: #fff;
 }
 
 @media (max-width: 900px) {
   dialog[open] {
-    display: block;
-    overflow: auto;
+    gap: 16px;
+    padding: 84px 14px max(18px, env(safe-area-inset-bottom));
   }
-  .dialog-media {
-    height: 46vh;
+  #dialog-close {
+    top: 16px;
+    right: 14px;
   }
-  .dialog-text {
-    max-height: none;
+  /* The arrows move next to the count, within reach of the thumb. */
+  .viewer-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .viewer-count {
+    order: 1;
+    margin: 0;
+    min-width: 76px;
+    text-align: center;
+  }
+  #dialog-previous,
+  #dialog-next {
+    position: relative;
+    inset: auto;
+  }
+  #dialog-next {
+    order: 2;
+  }
+}
+
+/* A phone on its side: the text stands next to the picture. */
+@media (max-width: 950px) and (max-height: 500px) {
+  dialog[open] {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 260px;
+    align-items: center;
+    padding: 14px 76px 14px 14px;
+  }
+  .viewer-stage {
+    height: 100%;
   }
 }

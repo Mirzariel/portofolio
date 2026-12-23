@@ -111,6 +111,53 @@
   display: none;
 }
 
+/* Arrows that show there are more mountains beside the screen. */
+.ridge-view {
+  position: relative;
+}
+
+.ridge-arrow {
+  position: absolute;
+  bottom: 56px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(6, 12, 30, 0.45);
+}
+
+.ridge-arrow svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ridge-arrow.earlier {
+  left: 14px;
+}
+
+.ridge-arrow.later {
+  right: 14px;
+}
+
+/* It nudges until the visitor has moved the row once. */
+.ridge-view:not(.moved) .ridge-arrow.later svg {
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%,
+  45%,
+  100% {
+    translate: 0;
+  }
+  65% {
+    translate: 5px;
+  }
+}
+
 .climbs {
   background: #0b1826;
   position: relative;

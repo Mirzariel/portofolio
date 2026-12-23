@@ -86,3 +86,30 @@ function centerPeak(selected) {
   scroller.scrollLeft =
     ((selected + 0.5) / MOUNTAINS.length) * mountainRidge.offsetWidth - scroller.clientWidth / 2;
 }
+
+/* Arrows beside a ridge that is wider than the screen. */
+for (const view of $$(".ridge-view")) {
+  const scroller = $(".ridge-scroll", view);
+  const earlier = $(".earlier", view);
+  const later = $(".later", view);
+  const showArrows = () => {
+    const end = scroller.scrollWidth - scroller.clientWidth;
+    const focused = view.contains(document.activeElement) && document.activeElement;
+    earlier.hidden = scroller.scrollLeft < 8;
+    later.hidden = scroller.scrollLeft > end - 8;
+    if (focused === earlier && earlier.hidden) later.focus({ preventScroll: true });
+    if (focused === later && later.hidden) earlier.focus({ preventScroll: true });
+  };
+  const scrollBy = (direction) =>
+    scroller.scrollBy({
+      left: direction * scroller.clientWidth * 0.7,
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
+
+  earlier.onclick = () => scrollBy(-1);
+  later.onclick = () => scrollBy(1);
+  scroller.addEventListener("scroll", showArrows, { passive: true });
+  for (const type of ["pointerdown", "wheel"])
+    view.addEventListener(type, () => view.classList.add("moved"), { once: true, passive: true });
+  new ResizeObserver(showArrows).observe(scroller);
+}
