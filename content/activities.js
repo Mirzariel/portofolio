@@ -736,7 +736,7 @@ const ACTIVITIES = {
       "UGM's community service programme. Seven weeks in Tabanan, with a map of dark roads and circuit classes for children.",
     logo: "kkn",
     photos: ["ntim"],
-    gallery: ["nangkat", "npantai", "nwarung", "npesta", "npenjor", "nbunga", "motor", "susu"],
+    gallery: ["nangkat", "nberdua", "nwarung", "npesta", "npenjor", "nbunga", "motor", "susu"],
     facts: {
       Role: "Science and technology cluster, photography staff",
       When: "June to August 2026",

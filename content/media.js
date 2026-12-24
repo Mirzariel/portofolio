@@ -234,7 +234,7 @@ const MEDIA = {
   nbatur: { file: "n-batur.jpg", title: "Our flag at sunrise", caption: "With the Satru Jnana flag on Mount Batur, 29 July 2026.", page: "mountains", thumb: "k-n-batur.jpg" },
   ntopeng: { file: "n-topeng.jpg", title: "On stage in Kerambitan", caption: "A performance at Kerambitan Creative Space, 9 July 2026.", page: "kkn", thumb: "k-n-topeng.jpg" },
   nangkat: { file: "n-angkat.jpg", title: "The day we left", caption: "Behind our banner in Yogyakarta, 20 June 2026.", page: "kkn", thumb: "k-n-angkat.jpg" },
-  npantai: { file: "n-pantai.jpg", title: "After work, the beach", caption: "Pasut beach, 22 June 2026.", page: "kkn", thumb: "k-n-pantai.jpg" },
+  nberdua: { file: "n-berdua.jpg", title: "After the survey", caption: "With a friend in Tabanan, 8 July 2026.", page: "kkn", thumb: "k-n-berdua.jpg" },
   nwarung: { file: "n-warung.jpg", title: "In a village shop", caption: "Surveying the small businesses, 8 July 2026.", page: "kkn", thumb: "k-n-warung.jpg" },
   npesta: { file: "n-pesta.jpg", title: "A full arena", caption: "Bali Arts Festival, 5 July 2026.", page: "kkn", thumb: "k-n-pesta.jpg" },
   npenjor: { file: "n-penjor.jpg", title: "The top of a penjor", caption: "The tall bamboo offering that Balinese families raise for a ceremony.", page: "kkn", thumb: "k-n-penjor.jpg" },
