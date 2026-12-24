@@ -64,7 +64,7 @@ $("#company-cards").innerHTML = ["node", "lokalola", "fabs"].map((id) => activit
 
 const kknCard = () => {
   const activity = ACTIVITIES.kkn;
-  const photos = ["ntim", "nberdua", "motor"].map(
+  const photos = ["ntim", "nberdua", "atap"].map(
     (key, i) => `<div class="media">${mediaTag(MEDIA[key].file)}${i ? "" : logoBadge(activity)}</div>`,
   );
   return activityLink(
