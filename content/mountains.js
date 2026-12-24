@@ -19,15 +19,15 @@ const MOUNTAINS = [
   {
     id: "andong",
     name: "Andong",
-    date: "four times since May 2024",
+    date: "five times since May 2024",
     height: 1726,
     portrait: "ndsaya",
     portraitCrop: "50% 75%",
     climbs: [
       {
-        date: "27 May 2024",
+        date: "26 to 27 May 2024",
         portrait: "ndsaya",
-        story: "The one I keep going back to. The first time was four days after Bismo.",
+        story: "The one I keep going back to. The first time was three days after Bismo, with a night at the top.",
         photos: [[311, "ndbendera"], [318, "gandong"], [328, "oandong"], [329, "gandong2"], [334, "ndtiga"], [337, "ndsaya"], [349, "ndsurya"], [358, "ndpinus"]],
         altitudes: [[306, 1768], [310, 1770], [314, 1770], [318, 1764], [322, 1739], [326, 1739], [330, 1747], [334, 1757], [338, 1757], [342, 1757], [346, 1756], [350, 1749], [354, 1654], [358, 1614], [366, 1548], [378, 1397], [382, 1348], [386, 1306], [394, 1306], [398, 1367], [402, 1367], [406, 1382]],
       },
@@ -44,10 +44,16 @@ const MOUNTAINS = [
         photos: [[245, "andong3Night"], [275, "fkota"], [327, "andong3Sunrise"], [339, "andong3Friends"], [353, "fpunggung"], [372, "andong3Summit"], [421, "fawan"], [530, "fkabut"]],
       },
       {
+        date: "4 May 2025",
+        portrait: "andong4Camp",
+        story: "This time the sun came up while we were still among the pines, and the top was above the mist.",
+        photos: [[307, "andong4Lights"], [341, "andong4Forest"], [424, "andong4Camp"], [520, "andong4Ridge"], [540, "andong4Top"], [568, "andong4Me"], [635, "andong4Post"], [698, "andong4Sign"]],
+      },
+      {
         date: "9 May 2026",
-        portrait: "andong4Me",
-        story: "Back after almost two years. We were at the flag before sunrise and down again before eight.",
-        photos: [[305, "andong4Flag"], [310, "andong4Dawn"], [351, "andong4Valley"], [361, "andong4Me"], [402, "andong4Light"], [410, "andong4Path"], [451, "andong4Pines"], [459, "andong4Down"]],
+        portrait: "andong5Me",
+        story: "A year later, almost to the day. We were at the flag before sunrise and down again before eight.",
+        photos: [[305, "andong5Flag"], [310, "andong5Dawn"], [351, "andong5Valley"], [361, "andong5Me"], [402, "andong5Light"], [410, "andong5Path"], [451, "andong5Pines"], [459, "andong5Down"]],
         altitudes: [[133, 1315], [227, 1666], [253, 1754], [256, 1758], [302, 1755], [386, 1751], [567, 1275]],
       },
     ],

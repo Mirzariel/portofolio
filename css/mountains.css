@@ -637,6 +637,12 @@
   .climb h3 {
     font-size: 36px;
   }
+  .climb-choice span {
+    display: none;
+  }
+  .climb-choice button:first-of-type {
+    margin-left: 0;
+  }
   #climbs {
     --panel-height: 480px;
   }

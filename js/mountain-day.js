@@ -484,7 +484,7 @@ const mountainDay = (() => {
     $("h3", panel).textContent = name;
     climbChoice.hidden = !climbs.length;
     climbChoice.innerHTML =
-      "Climb" +
+      "<span>Climb</span>" +
       climbs.map(({ date }, i) => `<button data-index="${i}" aria-label="Climb ${i + 1}, ${date}">${i + 1}</button>`).join("");
     openClimb(0);
   };
