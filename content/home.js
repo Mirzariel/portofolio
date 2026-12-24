@@ -77,7 +77,7 @@ const WORDS = [
     theme: "amber",
     fact: { value: "145 MWac", text: "The floating solar plant where I was an intern for seven weeks." },
     details: {
-      Leading: "The electronics of an autonomous boat.",
+      Led: "The electronics of an autonomous boat.",
       Made: "A safety circuit for a race car, a DC motor controller.",
     },
     photo: "omeja",

@@ -72,19 +72,19 @@ const ACTIVITIES = {
     group: "team",
     name: "Gamantaray",
     title: "Gamantaray",
-    summary: "UGM's autonomous boat team. I lead two people on the electronics of Safinah One.",
+    summary: "UGM's autonomous boat team. I led two people on the electronics of Safinah One.",
     logo: "gamantaray",
     cover: "kapal-lintasan.mp4",
     photos: ["melaju", "safair", "darat", "autopilot", "lomba"],
     gallery: ["okki", "oangkut", "odermaga", "omalam", "xsafinah1", "xsafinah3", "melaju", "darat"],
     facts: {
-      Role: "Electronics lead since 2026, staff from December 2024",
+      Role: "Electronics lead in 2026, staff from December 2024",
       Boat: "Safinah One",
       "Works with": "KiCad, Pixhawk, multimeter",
       Status: "Still being developed",
     },
     story:
-      "I lead two people on the electronics of Safinah One. Designing boards is only part of the job. A part can be out of stock, and the budget is limited. So I chose parts we could buy in Yogyakarta, and ordered our boards from PCBExpress instead of JLCPCB.",
+      "I led two people on the electronics of Safinah One. Designing boards was only part of the job. A part could be out of stock, and the budget was limited. So I chose parts we could buy in Yogyakarta, and ordered our boards from PCBExpress instead of JLCPCB.",
     takeaway: { title: "What we gained", text: "Parts in hand sooner, so we could build sooner." },
     blocks: [
       {
@@ -805,26 +805,26 @@ const ACTIVITIES = {
     group: "community",
     name: "KMTETI",
     title: "KMTETI",
-    summary: "Our department's student association. I work in its public relations team.",
+    summary: "Our department's student association. I was in its public relations team.",
     logo: "kmteti",
     logoOnCard: true,
     photos: ["kopen", "ktur", "kkru"],
     gallery: ["kjaket", "okmteti", "kpentas", "kmc", "kmobil", "obendera", "xkmteti1"],
     facts: {
       Role: "Public relations staff, logistics coordinator of Capstone Expo 2024",
-      When: "Since January 2024",
+      When: "January 2024 to January 2026",
       With: "KMTETI, Faculty of Engineering UGM",
     },
     blocks: [
       {
         title: "Visits",
-        text: "I coordinate campus visits for schools and universities from across Indonesia.",
+        text: "I coordinated campus visits for schools and universities from across Indonesia.",
         span: 6,
         tinted: true,
       },
       {
         title: "Communications",
-        text: "I manage communications for the association's student programmes.",
+        text: "I managed communications for the association's student programmes.",
         span: 6,
       },
       {
