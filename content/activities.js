@@ -182,7 +182,6 @@ const ACTIVITIES = {
       "UGM's energy-saving car team. I made a speed controller for a DC motor, circuit board included.",
     logo: "semar",
     cover: "semar-putar.mp4",
-    coverStyle: "object-fit:contain;background:#e4ebee",
     cardImage: "semar-papan.jpg",
     photos: ["spapan", "srakit", "sdaya"],
     gallery: ["srakit", "sswa", "sfokus", "stawa", "sknob", "sdaya"],

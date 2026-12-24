@@ -8,7 +8,7 @@ const wordList = $(".words");
 
 /* Links in the panel that do not lead to an activity. */
 const OTHER_LINKS = {
-  mountains: { label: "Nine mountains", photo: "ggede", href: "#/mountains" },
+  mountains: { label: "Ten mountains", photo: "ggede", href: "#/mountains" },
   lawu: { label: "One night on Lawu", photo: "l3", href: "#/lawu" },
   photos: { label: "My photographs", photo: "fawan", href: "#photos" },
 };

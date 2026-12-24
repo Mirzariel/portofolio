@@ -53,3 +53,20 @@
 [data-photo="aputar"] video {
   object-fit: contain;
 }
+
+/* The box and the video differ a little in colour, so the video fades out at its edges */
+.stage:has(> video[src*="semar-putar"]) {
+  container-type: size;
+  background: #e4ebee;
+}
+
+.stage > video[src*="semar-putar"] {
+  margin: auto;
+  width: min(100cqw, 100cqh * 16 / 9);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  mask:
+    linear-gradient(to right, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(transparent, #000 10%, #000 98%, transparent);
+  mask-composite: intersect;
+}

@@ -46,6 +46,7 @@
 
 .ridge {
   position: relative;
+  min-width: 1000px;
   max-width: 1240px;
   height: 400px;
   margin: 0 auto;
@@ -62,7 +63,6 @@
 .ridge .peak {
   position: absolute;
   bottom: 0;
-  width: 11.111%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -361,6 +361,39 @@
   font-size: 44px;
 }
 
+.climb-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.climb-choice[hidden] {
+  display: none;
+}
+
+.climb-choice button {
+  flex: 0 1 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  font: 700 18px/1 Onest;
+}
+
+.climb-choice button:first-of-type {
+  margin-left: 6px;
+}
+
+.climb-choice button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.climb-choice button[aria-pressed="true"] {
+  background: var(--amber);
+  color: var(--ink);
+}
+
 .climb small {
   display: block;
   font-size: 17px;
@@ -611,7 +644,6 @@
 
 @media (max-width: 900px) {
   .ridge {
-    width: 900px;
     height: 340px;
   }
   #peaks {
@@ -627,9 +659,16 @@
   }
   .strips {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 8px;
     height: auto;
+  }
+  .strip {
+    grid-column: span 2;
+  }
+  /* Ten mountains: two rows of three, then two rows of two. */
+  .strip:nth-last-child(-n + 4) {
+    grid-column: span 3;
   }
   .strip,
   .strip.on {

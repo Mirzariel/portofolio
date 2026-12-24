@@ -2,7 +2,8 @@
    height:    metres, from the summit signs in the photos; Prau, Papandayan and Lawu from public sources
    portrait:  the photo of me in the row, portraitCrop its CSS object-position
    photos:    [minutes since midnight, MEDIA key]; above 1440 is the next day
-   altitudes: [minutes since midnight, metres] as recorded by the phone; three mountains have none */
+   altitudes: [minutes since midnight, metres] as recorded by the phone; some climbs have none
+   climbs:    for a mountain climbed more than once, each with its own date, portrait, story and photos */
 const MOUNTAINS = [
   {
     id: "bismo",
@@ -18,13 +19,38 @@ const MOUNTAINS = [
   {
     id: "andong",
     name: "Andong",
-    date: "27 May 2024, and again since",
+    date: "four times since May 2024",
     height: 1726,
     portrait: "ndsaya",
     portraitCrop: "50% 75%",
-    story: "The one I keep going back to, about four times now.",
-    photos: [[311, "ndbendera"], [318, "gandong"], [328, "oandong"], [329, "gandong2"], [334, "ndtiga"], [337, "ndsaya"], [349, "ndsurya"], [358, "ndpinus"]],
-    altitudes: [[306, 1768], [310, 1770], [314, 1770], [318, 1764], [322, 1739], [326, 1739], [330, 1747], [334, 1757], [338, 1757], [342, 1757], [346, 1756], [350, 1749], [354, 1654], [358, 1614], [366, 1548], [378, 1397], [382, 1348], [386, 1306], [394, 1306], [398, 1367], [402, 1367], [406, 1382]],
+    climbs: [
+      {
+        date: "27 May 2024",
+        portrait: "ndsaya",
+        story: "The one I keep going back to. The first time was four days after Bismo.",
+        photos: [[311, "ndbendera"], [318, "gandong"], [328, "oandong"], [329, "gandong2"], [334, "ndtiga"], [337, "ndsaya"], [349, "ndsurya"], [358, "ndpinus"]],
+        altitudes: [[306, 1768], [310, 1770], [314, 1770], [318, 1764], [322, 1739], [326, 1739], [330, 1747], [334, 1757], [338, 1757], [342, 1757], [346, 1756], [350, 1749], [354, 1654], [358, 1614], [366, 1548], [378, 1397], [382, 1348], [386, 1306], [394, 1306], [398, 1367], [402, 1367], [406, 1382]],
+      },
+      {
+        date: "28 June 2024",
+        portrait: "andong2Me",
+        story: "We started at eight in the morning this time, so the summit gave us clouds instead of a sunrise.",
+        photos: [[485, "andong2Gate"], [591, "andong2Fog"], [606, "andong2Summit"], [626, "andong2Noodles"], [703, "andong2Pines"], [849, "andong2Down"], [860, "andong2Rock"], [898, "andong2Me"]],
+      },
+      {
+        date: "26 August 2024",
+        portrait: "andong3Sunrise",
+        story: "Up in the dark with headlamps. The towns were still lit, and later the clouds came in below us.",
+        photos: [[245, "andong3Night"], [275, "fkota"], [327, "andong3Sunrise"], [339, "andong3Friends"], [353, "fpunggung"], [372, "andong3Summit"], [421, "fawan"], [530, "fkabut"]],
+      },
+      {
+        date: "9 May 2026",
+        portrait: "andong4Me",
+        story: "Back after almost two years. We were at the flag before sunrise and down again before eight.",
+        photos: [[305, "andong4Flag"], [310, "andong4Dawn"], [351, "andong4Valley"], [361, "andong4Me"], [402, "andong4Light"], [410, "andong4Path"], [451, "andong4Pines"], [459, "andong4Down"]],
+        altitudes: [[133, 1315], [227, 1666], [253, 1754], [256, 1758], [302, 1755], [386, 1751], [567, 1275]],
+      },
+    ],
   },
   {
     id: "ungaran",
@@ -89,6 +115,16 @@ const MOUNTAINS = [
     story: "Very cold and steep. It took the whole group to get to the top.",
     photos: [[493, "gxlawu8"], [560, "gxlawu12"], [1022, "l2"], [1245, "l3"], [1735, "gxlawu29"], [1837, "gxlawu31"], [1850, "gxlawu33"], [1924, "gxlawu47"]],
     altitudes: [[386, 1465], [417, 1467], [740, 2187], [886, 2432], [941, 2586], [952, 2621], [969, 2676], [995, 2698], [1006, 2784], [1045, 2804], [1067, 2873], [1103, 2878], [1671, 2969], [1726, 3112], [1783, 3233], [1814, 3292], [1857, 3291]],
+  },
+  {
+    id: "kembang",
+    name: "Kembang",
+    date: "14 June 2026",
+    height: 2340,
+    portrait: "kembangMe",
+    portraitCrop: "50% 72%",
+    story: "Two weeks after Lawu, and we set off in the middle of the night. The crater at the top is a wide green meadow, with Sindoro right behind it.",
+    photos: [[121, "kembangBasecamp"], [203, "kembangLights"], [550, "kembangCrater"], [593, "kembangMe"], [598, "kembangSumbing"], [606, "kembangSindoro"], [614, "kembangSign"], [616, "kembangRim"]],
   },
   {
     id: "batur",

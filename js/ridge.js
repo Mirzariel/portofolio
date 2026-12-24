@@ -4,7 +4,7 @@ const RIDGE = {
   height: 400,
   perMountain: 140, // width of one mountain in the drawing
   highestPeak: 300, // height of the highest summit in the drawing
-  colors: ["#34396e", "#2f3566", "#2a315d", "#252c53", "#20284a", "#1b2340", "#162036", "#131e32", "#101c2e"],
+  colors: ["#34396e", "#2f3566", "#2a315d", "#252c53", "#20284a", "#1b2340", "#162036", "#131e32", "#101c2e", "#0e1929"],
 };
 
 const highestSummit = Math.max(...MOUNTAINS.map(({ height }) => height));
@@ -55,7 +55,7 @@ function ridgeDrawing(selected) {
 }
 
 const peakPosition = (mountain, i) =>
-  `left:${(i * 100) / MOUNTAINS.length}%;height:${((drawnHeight(mountain) + 62) / RIDGE.height) * 100}%`;
+  `left:${(i * 100) / MOUNTAINS.length}%;width:${100 / MOUNTAINS.length}%;height:${((drawnHeight(mountain) + 62) / RIDGE.height) * 100}%`;
 const peakLabel = ({ name, height }) => `<b>${name}</b><span>${metres(height)} m</span>`;
 
 /* Home page: every peak is a link. */

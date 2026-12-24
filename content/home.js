@@ -92,7 +92,7 @@ const WORDS = [
     title: "I enjoy hard climbs.",
     text: "The mountains rarely turn out the way they look from below, so I learned to adapt.",
     theme: "blue",
-    fact: { value: "8", text: "Mountains climbed since May 2024, every one of them to the top." },
+    fact: { value: "10", text: "Mountains climbed since May 2024, every one of them to the top." },
     details: {
       First: "Bismo, 2,365 m. We started in the dark.",
       Highest: "Lawu, 3,265 m, with a very cold night on the way.",

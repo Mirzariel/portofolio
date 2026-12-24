@@ -1,4 +1,4 @@
-/* "Same person, nine mountains": the row of photos, and the day of one climb along its trail.
+/* "Same person, ten mountains": the row of photos, and the day of one climb along its trail.
    The sky follows the time of day, the trail follows the altitude recorded by the phone. */
 
 const phoneLayout = matchMedia("(max-width: 900px)");
@@ -109,7 +109,8 @@ const mountainDay = (() => {
   panel.innerHTML = `
     <div class="backdrop"></div>
     <div class="frame"><button class="photo"><img alt=""></button></div>
-    <div class="text"><h3></h3><small></small><p></p><div class="moment"><b></b><span></span></div></div>`;
+    <div class="text"><h3></h3><div class="climb-choice"></div><small></small><p></p><div class="moment"><b></b><span></span></div></div>`;
+  const climbChoice = $(".climb-choice", panel);
   const photoFrame = $(".photo", panel);
   const photoImage = $("img", photoFrame);
 
@@ -428,28 +429,25 @@ const mountainDay = (() => {
   new ResizeObserver(draw).observe(sky);
   new IntersectionObserver(([entry]) => (inView = entry.isIntersecting), { threshold: 0.4 }).observe(sky);
 
-  return function open(index) {
-    if (index === selected) return;
-    const mountain = MOUNTAINS[index];
-    selected = index;
-    photos = mountain.photos;
+  climbChoice.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (button) openClimb(+button.dataset.index);
+  });
+
+  /* Shows one day on the selected mountain. */
+  function openClimb(number) {
+    const mountain = MOUNTAINS[selected];
+    const climb = mountain.climbs ? mountain.climbs[number] : mountain;
+    photos = climb.photos;
     photo = -1;
     glide = null;
     hasWalked = false;
     if (arrived) walking = true; // the last walk ended by itself, so this one starts
     arrived = false;
 
-    [...strips.children].forEach((strip, i) => {
-      strip.classList.toggle("on", i === index);
-      $("button", strip).setAttribute("aria-pressed", i === index);
-    });
-    placePanel();
-    panel.style.animation = "none";
-    panel.offsetWidth; // restarts the animation
-    panel.style.animation = "";
-    $("h3", panel).textContent = mountain.name;
-    $("small", panel).textContent = `${mountain.date}, ${metres(mountain.height)} metres`;
-    $("p", panel).textContent = mountain.story;
+    $$("button", climbChoice).forEach((button, i) => button.setAttribute("aria-pressed", i === number));
+    $("small", panel).textContent = `${climb.date}, ${metres(mountain.height)} metres`;
+    $("p", panel).textContent = climb.story;
     dialogOrder.innerHTML = photos.map(([, key]) => `<i data-photo="${key}"></i>`).join("");
 
     thumbList.style.gridTemplateColumns = `repeat(${photos.length},1fr)`;
@@ -464,11 +462,31 @@ const mountainDay = (() => {
       .join("");
     slider.setAttribute("aria-valuemax", photos.length);
 
-    heightAt = trailCurve(mountain);
-    position = photos.findIndex(([, key]) => key === mountain.portrait);
+    heightAt = trailCurve(climb);
+    position = photos.findIndex(([, key]) => key === climb.portrait);
     showPhoto(position);
     draw();
     setWalking(walking);
+  }
+
+  return function open(index) {
+    if (index === selected) return;
+    const { name, climbs = [] } = MOUNTAINS[index];
+    selected = index;
+    [...strips.children].forEach((strip, i) => {
+      strip.classList.toggle("on", i === index);
+      $("button", strip).setAttribute("aria-pressed", i === index);
+    });
+    placePanel();
+    panel.style.animation = "none";
+    panel.offsetWidth; // restarts the animation
+    panel.style.animation = "";
+    $("h3", panel).textContent = name;
+    climbChoice.hidden = !climbs.length;
+    climbChoice.innerHTML =
+      "Climb" +
+      climbs.map(({ date }, i) => `<button data-index="${i}" aria-label="Climb ${i + 1}, ${date}">${i + 1}</button>`).join("");
+    openClimb(0);
   };
 })();
 
