@@ -12,7 +12,6 @@ let ringTurn = 0; // how far the ring has turned, counted in pictures
 let ringMomentum = 0;
 let ringRadius = 1;
 let ringInView = false;
-let ringHovered = false;
 let ringHasFocus = false;
 let dragX = null;
 let dragDistance = 0;
@@ -134,8 +133,6 @@ addEventListener("pointerup", () => {
   if (reducedMotion) ringMomentum = 0;
 });
 addEventListener("pointercancel", () => (dragX = null));
-ring.addEventListener("pointerenter", () => (ringHovered = true));
-ring.addEventListener("pointerleave", () => (ringHovered = false));
 
 /* The click at the end of a drag must not open a picture. A click from the keyboard has detail 0. */
 ring.addEventListener(
@@ -170,7 +167,7 @@ function turnRing(elapsed) {
   if (Math.abs(ringMomentum) > 0.0008) {
     ringMomentum *= 0.94;
     ringTurn += ringMomentum;
-  } else if (motionOn && !ringHovered && !ringHasFocus) {
+  } else if (motionOn && !ringHasFocus) {
     ringTurn -= (Math.min(50, elapsed) * RING_SPEED) / ringRadius;
   } else return;
   drawRing();
